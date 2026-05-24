@@ -1,0 +1,46 @@
+services:
+
+  frontend:
+    build:
+      context: ../frontend
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - product-service
+      - cart-service
+      - order-service
+
+  product-service:
+    build:
+      context: ../services/product-service
+
+    depends_on:
+      - mysql
+
+  cart-service:
+    build:
+      context: ../services/cart-service
+
+    depends_on:
+      - mysql
+
+  order-service:
+    build:
+      context: ../services/order-service
+
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8
+
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - ../database/init.sql:/docker-entrypoint-initdb.d/init.sql
