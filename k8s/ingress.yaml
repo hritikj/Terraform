@@ -1,0 +1,83 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: ecommerce-ingress
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+  - http:
+
+      paths:
+
+      - path: /
+        pathType: Prefix
+
+        backend:
+          service:
+            name: frontend-service
+
+            port:
+              number: 80
+
+      - path: /products
+        pathType: Prefix
+
+        backend:
+          service:
+            name: product-service
+
+            port:
+              number: 3000
+
+      - path: /cart
+        pathType: Prefix
+
+        backend:
+          service:
+            name: cart-service
+
+            port:
+              number: 3000
+
+      - path: /orders
+        pathType: Prefix
+
+        backend:
+          service:
+            name: order-service
+
+            port:
+              number: 3000
+
+      - path: /api/products
+        pathType: Prefix
+
+        backend:
+          service:
+            name: product-service
+
+            port:
+              number: 3000
+
+      - path: /api/cart
+        pathType: Prefix
+
+        backend:
+          service:
+            name: cart-service
+
+            port:
+              number: 3000
+
+      - path: /api/orders
+        pathType: Prefix
+
+        backend:
+          service:
+            name: order-service
+
+            port:
+              number: 3000
